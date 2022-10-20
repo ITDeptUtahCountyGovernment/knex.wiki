@@ -21,7 +21,19 @@ To use the package, you require it and use it as if it were the upstream package
 ```js
 const knex = require('knex');
 ```
+or if using ESM `import` instead of `require`:
+```js
+import knex from 'knex';
+```
 
 ## Upgrading from Versions 0.21.x to 2.x
 
 There are a couple of special considerations to make when upgrading our forked version of knex in a project. See the [upgrading page](https://github.com/ITDeptUtahCountyGovernment/knex/wiki/Upgrading-Knex-Versions) for details on how to make the needed changes for the upgrade.
+
+## Fixing Bugs and Contributing Upstream
+
+When bugs in knex are encountered and must be fixed for a specific project, The [patch-package](https://www.npmjs.com/package/patch-package) NPM package can streamline this process. The patches made by this package are stored as regular git patch/diff files, which can be used to re-create the needed fixes in a new branch in this repository so that a PR to the upstream knex project can be submitted.
+
+If a PR to upstream has not been merged and released by the time a second project needs an unmerged fix, creating a NPM package release containing the fixes can be considered if it looks like merging the needed functionality upstream will take long enough that more upcoming projects will need the fix, while incorporating the patch-package NPM package into the project (or project templates) is not feasible given the changes.
+
+As soon as multiple patches for fixes that affect the same file need to be made before merging and releasing into upstream can be completed, a new NPM package release should be created and used by projects until the PRs are merged. Be sure to install the forked package under the knex alias using `npm install knex@npm:@itdeptutahcountygovernment/knex` to avoid needing to change imports. Generally, we should avoid altering the version number so that it gets ahead of the upstream project. In such cases where we must make a release before the upstream version changes, use the [pre-release](https://semver.org/#spec-item-9) version component (ex. append `-uc.1` to the package version). Re-publishing the version in the fork's npm packages is also an option if the package is not already in general use.
