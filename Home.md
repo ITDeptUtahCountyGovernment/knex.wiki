@@ -16,6 +16,12 @@ To use this fork in your project, it is recommended to install this package as a
 $ npm install knex@npm:@itdeptutahcountygovernment/knex
 ```
 
+To use the package, you require it and use it as if it were the upstream package (since it is installed as an alias):
+
+```js
+const knex = require('knex');
+```
+
 ## Upgrading from Versions 0.21.x to 2.x
 
 There are a couple of special considerations to make when upgrading our forked version of knex in a project. See the [upgrading page](https://github.com/ITDeptUtahCountyGovernment/knex/wiki/Upgrading-Knex-Versions) for details on how to make the needed changes for the upgrade.
